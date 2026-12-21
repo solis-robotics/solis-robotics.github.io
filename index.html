@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101113">
+  <title>Solis: Streaming Unified World Models for Robotic Interaction</title>
+  <meta name="description" content="We introduce Solis, a streaming world model that generates robot actions and predicts their visual consequences as the robot moves.">
+  <meta name="citation_title" content="Solis: Streaming Unified World Models for Robotic Interaction">
+  <meta name="citation_author" content="Zhang, Chenming">
+  <meta name="citation_author" content="Zheng, Wenzhao">
+  <meta name="citation_author" content="Song, Ruiqi">
+  <meta name="citation_author" content="Wang, Ruilin">
+  <meta name="citation_author" content="Chen, Long">
+  <meta name="citation_author" content="Zheng, Nanning">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.30630">
+  <meta property="og:title" content="Solis: Streaming Unified World Models for Robotic Interaction">
+  <meta property="og:description" content="Solis predicts what a robot will see as it reaches, grasps and moves objects.">
+  <meta property="og:image" content="https://solis-robotics.github.io/assets/demos/sorting-1.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/sun.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/demos/letters-2.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="site.js?v=9" defer></script>
+</head>
+<body id="top">
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+  </svg>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#top"><img src="assets/sun.svg" alt="" width="31" height="31">Solis</a>
+      <button class="menu" aria-label="Navigation" aria-controls="links" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+      <nav id="links" aria-label="Sections">
+        <a href="#architecture">Method</a>
+        <a href="#predictions">Predictions</a>
+        <a href="#real-robot">Real robot</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-stills">
+        <div><img src="assets/demos/chess-1.jpg" alt="Solis sets up a Chinese chessboard."></div>
+        <div><img src="assets/demos/letters-2.jpg" fetchpriority="high" alt="The robot has spelled ROBOTICS in colored letters."></div>
+        <div><img src="assets/demos/sorting-1.jpg" alt="The gripper moves the green number block into place."></div>
+      </div>
+      <div class="masthead">
+        <h1 id="title"><span class="mark"><em>Sol</em>is</span> <span class="subtitle">Streaming Unified World Models for Robotic Interaction</span></h1>
+        <div class="actions">
+          <a href="https://arxiv.org/abs/2612.30630" target="_blank" rel="noopener" aria-label="Paper (arXiv, opens in a new tab)">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 12h8m-8 4h8"/></svg>Paper
+          </a>
+          <a href="https://github.com/solis-robotics/Solis" target="_blank" rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="filled"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.82-.26.82-.58V21c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.08-.74.08-.74 1.21.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.53.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.88.12 3.18a4.62 4.62 0 0 1 1.24 3.22c0 4.62-2.82 5.63-5.5 5.93.44.37.82 1.1.82 2.23v3.18c0 .33.22.7.83.58A12 12 0 0 0 12 .3Z"/></svg>Code
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="credits" aria-label="Authors and affiliations">
+      <ul class="authors">
+        <li>Chenming Zhang<sup>1,*</sup></li>
+        <li>Wenzhao Zheng<sup>2,*,†</sup></li>
+        <li>Ruiqi Song<sup>3</sup></li>
+        <li>Ruilin Wang<sup>3</sup></li>
+        <li>Long Chen<sup>3,‡</sup></li>
+        <li>Nanning Zheng<sup>1,‡</sup></li>
+      </ul>
+      <div class="roles"><span><b>*</b> Equal contribution</span><span><b>†</b> Project leader</span><span><b>‡</b> Corresponding authors</span></div>
+      <div class="institutions">
+        <span><sup>1</sup> Xi’an Jiaotong University</span>
+        <span><sup>2</sup> University of California, Berkeley</span>
+        <span><sup>3</sup> Institute of Automation, Chinese Academy of Sciences</span>
+      </div>
+    </section>
+    <div class="content">
+      <section id="architecture">
+        <p class="label">Method</p>
+        <h2>One model, <em>three roles</em></h2>
+        <p class="intro">We train one video diffusion transformer to predict video, actions and task progress together. Our rolling sampler carries unfinished predictions forward, so Solis can adapt to new observations without starting over.</p>
+        <button class="diagram" aria-label="Enlarge architecture diagram" aria-haspopup="dialog">
+          <img src="assets/method.png" width="2380" height="821" alt="Solis generates video, actions and progress together. Its rolling sampler refines the remaining trajectory as new observations arrive." loading="lazy">
+          <svg aria-hidden="true"><use href="#expand"/></svg>
+        </button>
+        <div class="modes">
+          <div><h3>World model</h3><p>Predict how the scene will change if the robot takes a proposed action.</p></div>
+          <div><h3>Policy</h3><p>Generate actions that move the robot toward a desired outcome.</p></div>
+          <div><h3>Evaluator</h3><p>Estimate task progress from what the robot sees and does.</p></div>
+        </div>
+      </section>
+
+      <section id="predictions">
+        <p class="label">Streaming predictions</p>
+        <h2>What will the robot <em>see next?</em></h2>
+        <p class="intro">Solis generates each sequence of actions together with a prediction of what the robot will see.</p>
+        <div class="showcase">
+          <div class="player">
+            <div class="view-labels" aria-hidden="true"><span>Solis prediction</span><span>RoboTwin simulation</span></div>
+            <video id="pair" muted playsinline controls preload="metadata" width="1032" height="384"
+              aria-label="Solis prediction on the left and RoboTwin simulation on the right" aria-describedby="pot-task"
+              poster="assets/predictions/pot-pair.jpg?v=7" src="assets/predictions/pot.mp4"></video>
+            <div class="transport" hidden>
+              <button aria-label="Play" aria-controls="pair">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3 21 12 6 21Z"/></svg>
+              </button>
+              <input type="range" min="0" max="1" step="any" value="0" aria-label="Video position" aria-controls="pair">
+              <span class="time"></span>
+            </div>
+          </div>
+          <div class="episodes" role="group" aria-label="RoboTwin tasks">
+            <button data-clip="pot" aria-pressed="true" aria-controls="pair">
+              <img src="assets/predictions/pot.jpg" alt="" width="256" height="192">
+              <span id="pot-task">Grasp both handles and lift the pot.</span>
+            </button>
+            <button data-clip="shoes" aria-pressed="false" aria-controls="pair">
+              <img src="assets/predictions/shoes.jpg" alt="" width="256" height="192">
+              <span id="shoes-task">Place the shoes side by side in the box.</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="real-robot">
+        <p class="label">Robot time-lapses</p>
+        <h2>Solis in the <em>real world</em></h2>
+        <div class="real-clips">
+          <figure>
+            <video id="sorting" muted playsinline controls preload="metadata" width="768" height="576"
+              poster="assets/real/sorting.jpg" src="assets/real/sorting.mp4"
+              aria-label="The robot lines up three colored blocks in numerical order."></video>
+            <figcaption>Sort the numbers</figcaption>
+          </figure>
+          <figure>
+            <video id="chess" muted playsinline controls preload="metadata" width="768" height="576"
+              poster="assets/real/chess.jpg" src="assets/real/chess.mp4"
+              aria-label="The robot places the general between two advisors on a Chinese chessboard."></video>
+            <figcaption>Set up the chessboard</figcaption>
+          </figure>
+          <figure>
+            <video id="arithmetic" muted playsinline controls preload="metadata" width="768" height="576"
+              poster="assets/real/arithmetic.jpg" src="assets/real/arithmetic.mp4"
+              aria-label="The robot picks the number five to complete two plus three."></video>
+            <figcaption>Complete 2 + 3 = ?</figcaption>
+          </figure>
+        </div>
+        <details class="demonstrations">
+          <summary>Photos from all five tasks</summary>
+          <div class="tabs" role="group" aria-label="Real-robot tasks">
+            <button data-task="stacking" aria-pressed="false">Block stacking</button>
+            <button data-task="sorting" aria-pressed="false">Number sorting</button>
+            <button data-task="arithmetic" aria-pressed="false">Arithmetic and logic</button>
+            <button data-task="chess" aria-pressed="false">Chessboard setup</button>
+            <button data-task="letters" aria-pressed="true">Letter formation</button>
+          </div>
+          <p id="goal" aria-live="polite">Arrange the letters to spell “ROBOTICS”.</p>
+          <div id="task-frames" class="letters" role="group" aria-labelledby="goal">
+            <figure>
+              <button aria-haspopup="dialog" aria-label="Enlarge initial scene"><img loading="lazy" src="assets/demos/letters-0.jpg" alt="Initial scene"></button>
+              <figcaption>Start</figcaption>
+            </figure>
+            <figure>
+              <button aria-haspopup="dialog" aria-label="Enlarge manipulation"><img loading="lazy" src="assets/demos/letters-1.jpg" alt="Robot manipulating the objects"></button>
+              <figcaption>In progress</figcaption>
+            </figure>
+            <figure>
+              <button aria-haspopup="dialog" aria-label="Enlarge result"><img loading="lazy" src="assets/demos/letters-2.jpg" alt="Completed task"></button>
+              <figcaption>Result</figcaption>
+            </figure>
+          </div>
+        </details>
+      </section>
+
+      <dialog id="detail" aria-label="Robot camera">
+        <button type="button" class="icon-button" aria-label="Close photo"><svg aria-hidden="true"><use href="#close"/></svg></button>
+        <img alt="">
+      </dialog>
+
+      <section id="results">
+        <p class="label">Results</p>
+        <h2>Closed-loop <em>success rates</em></h2>
+        <dl class="metrics">
+          <div><dt>LIBERO</dt><dd>98.4%</dd></div>
+          <div><dt>RoboTwin clean</dt><dd>91.16%</dd></div>
+          <div><dt>RoboTwin randomized</dt><dd>90.48%</dd></div>
+          <div><dt>Real robot</dt><dd>74.0%</dd></div>
+        </dl>
+        <h3>Solis on five real-robot tasks</h3>
+        <div id="chart"></div>
+      </section>
+
+      <section id="citation">
+        <div class="citation-bar">
+          <h2>BibTeX</h2>
+          <button id="copy" aria-live="polite"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span>Copy</span></button>
+        </div>
+        <pre><code id="bib">@misc{zhang2026solis,
+  title  = {{Solis}: Streaming Unified World Models for Robotic Interaction},
+  author = {Zhang, Chenming and Zheng, Wenzhao and Song, Ruiqi and
+            Wang, Ruilin and Chen, Long and Zheng, Nanning},
+  year   = {2026},
+  eprint = {2612.30630},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url    = {https://arxiv.org/abs/2612.30630}
+}</code></pre>
+      </section>
+      <footer><a class="brand" href="#top"><img src="assets/sun.svg" alt="" width="24" height="24">Solis</a><a href="#top"><svg aria-hidden="true"><use href="#up"/></svg>Back to top</a></footer>
+    </div>
+  </main>
+  <dialog id="zoom" aria-label="Architecture diagram">
+    <form method="dialog"><button class="icon-button" aria-label="Close diagram"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    <div><img width="2380" height="821" alt="Full-size Solis architecture and streaming inference diagram" src="assets/method.png"></div>
+  </dialog>
+</body>
+</html>
